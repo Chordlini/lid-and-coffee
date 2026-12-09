@@ -1,0 +1,24 @@
+[package]
+name = "lid-and-coffee"
+version = "0.1.0"
+license = "MIT"
+edition = "2024"
+description = "Two native macOS menu bar toggles for lid sleep and caffeinate"
+
+[dependencies]
+objc2 = "0.6.4"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+  "std", "NSApplication", "NSAlert", "NSButton", "NSCell", "NSControl", "NSImage", "NSRunningApplication",
+  "NSMenu", "NSMenuItem", "NSResponder", "NSStatusBar", "NSStatusBarButton",
+  "NSStatusItem", "NSView", "NSWindow", "objc2-core-foundation"
+] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = [
+  "std", "NSObject", "NSString", "NSNotification", "NSTimer", "NSDate"
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
